@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mind Archive Agent</title>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">AI Memory Workspace</p>
+        <h1>Mind Archive Agent</h1>
+        <p class="hero-copy">Capture links, transcripts, and raw notes. Summarize them, store them as searchable memory, and export the result in a clean archive format.</p>
+      </div>
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Timeline-aware archival</strong>
+          <p>Every submission updates semantic memory and chronological trends.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="panel input-panel">
+        <h2>Ingest Content</h2>
+        <label for="urlInput">URL</label>
+        <input id="urlInput" type="url" placeholder="https://example.com/thread-or-article">
+
+        <label for="textInput">Raw Text</label>
+        <textarea id="textInput" rows="12" placeholder="Paste chat logs, notes, or long-form text here..."></textarea>
+
+        <label for="modelSelect">Model Provider</label>
+        <select id="modelSelect">
+          <option value="openai">OpenAI</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="kimi">Kimi</option>
+        </select>
+
+        <div class="button-row">
+          <button id="submitUrlButton">Archive URL</button>
+          <button id="submitTextButton">Archive Text</button>
+        </div>
+      </article>
+
+      <article class="panel output-panel">
+        <div class="panel-header">
+          <h2>Archive Output</h2>
+          <div class="button-row">
+            <button class="secondary" data-export="markdown">Export MD</button>
+            <button class="secondary" data-export="pdf">Export PDF</button>
+            <button class="secondary" data-export="docx">Export DOCX</button>
+          </div>
+        </div>
+        <pre id="outputDisplay">Submit a URL or text to generate an archive.</pre>
+      </article>
+    </section>
+
+    <section class="workspace-grid lower-grid">
+      <article class="panel">
+        <div class="panel-header">
+          <h2>Timeline</h2>
+          <button id="refreshTimelineButton" class="secondary">Refresh</button>
+        </div>
+        <div id="timelineDisplay" class="scroll-list"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Memory Search</h2>
+        <label for="memoryQuery">Search Query</label>
+        <input id="memoryQuery" type="text" placeholder="What do you want to recall?">
+        <button id="searchMemoryButton">Search Memory</button>
+        <div id="memoryResults" class="scroll-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>
